@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="19.993" height="19.993" viewBox="0 0 19.993 19.993">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_3366" data-name="Rectangle 3366" width="19.993" height="19.993" transform="translate(-0.146 -0.351)" fill="#fff"/>
+    </clipPath>
+  </defs>
+  <g id="Group_1508" data-name="Group 1508" transform="translate(0.146 0.351)" clip-path="url(#clip-path)">
+    <path id="Path_4041" data-name="Path 4041" d="M428.616,275.6v1.664" transform="translate(-420.299 -273.955)" fill="none" stroke="#fafafa" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.333"/>
+    <path id="Path_4042" data-name="Path 4042" d="M431.282,275.6v1.664" transform="translate(-419.636 -273.955)" fill="none" stroke="#fafafa" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.333"/>
+    <path id="Path_4043" data-name="Path 4043" d="M434.77,279.6a.833.833,0,0,1,.833.832v6.66a3.329,3.329,0,0,1-3.33,3.329h-4.994a3.329,3.329,0,0,1-3.33-3.329v-6.66a.831.831,0,0,1,.833-.832h11.653a3.329,3.329,0,1,1,0,6.658H435.6" transform="translate(-421.459 -272.961)" fill="none" stroke="#fafafa" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.333"/>
+    <path id="Path_4044" data-name="Path 4044" d="M425.949,275.6v1.664" transform="translate(-420.962 -273.955)" fill="none" stroke="#fafafa" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.333"/>
+  </g>
+</svg>
