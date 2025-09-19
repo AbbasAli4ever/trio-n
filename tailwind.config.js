@@ -10,7 +10,8 @@ module.exports = {
       fontFamily: {
         sans: ['var(--font-geist-sans)', 'sans-serif'],
         mono: ['var(--font-geist-mono)', 'monospace'],
-        bebas: ['var(--font-bebas-neue)', 'sans-serif'],
+        bebas: ['var(--font-bebas-neue)', 'Bebas Neue'],
+
       },
       fontSize: {
         base: 'var(--font-size-base)',
