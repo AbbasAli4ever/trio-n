@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Bebas_Neue } from "next/font/google";
-import "../../src/app/globals.css";
 
+import "../styles/globals.css";
+import Footer from "@/components/footer";
 // Register fonts as CSS variables
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,10 +38,10 @@ export default function RootLayout({
         {/* Add the favicon link here */}
         <link rel="icon" href="/favicon.ico" type="image/x-icon" />
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${bebas.variable} antialiased`}
-      >
+     <body className={`${geistSans.variable} ${geistMono.variable} ${bebas.variable} antialiased`}>
+
         {children}
+        <Footer/>
       </body>
     </html>
   );

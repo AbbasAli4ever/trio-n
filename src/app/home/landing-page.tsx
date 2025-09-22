@@ -3,6 +3,8 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useRouter } from 'next/navigation';
+
 
 const Section = ({ id, className = "", children }: React.PropsWithChildren<{ id?: string; className?: string }>) => (
   <section id={id} className={className}>
@@ -17,6 +19,7 @@ const TrioLandingTailwind = () => {
   const statementRef = useRef<HTMLDivElement>(null);
   const moodRef = useRef<HTMLDivElement>(null);
   const pledgeRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
 
   const lineTransitionRef = useRef<HTMLDivElement>(null);
   const statementSectionRef = useRef<HTMLDivElement>(null);
@@ -224,7 +227,7 @@ const TrioLandingTailwind = () => {
     }
 
     // DESKTOP/LAPTOP: Hover effect animation (for larger screens)
- if (!isMobile && moodRef.current) {
+    if (!isMobile && moodRef.current) {
       const words = gsap.utils.toArray<HTMLElement>(moodRef.current.querySelectorAll(".mood-word"));
 
       words.forEach((word) => {
@@ -318,7 +321,7 @@ const TrioLandingTailwind = () => {
           ].map((t, i) => (
             <p
               key={i}
-              className="line font-bebas-neue text-[10vw] sm:text-[7vw] font-bold leading-13 md:leading-18 sm:leading-60 lg:leading-25 xl:leading-60   tracking-[0.02em] uppercase"
+              className="line font-bebas-neue text-[10vw] sm:text-[7vw] font-bold leading-13 md:leading-18 sm:leading-40 lg:leading-25 xl:leading-60   tracking-[0.02em] uppercase"
             >
               {t}
             </p>
@@ -334,7 +337,7 @@ const TrioLandingTailwind = () => {
       </Section>
 
       {/* 5) MOOD */}
-       <Section id="mood" className="bg-[#f0dfd0] py-[16vh]">
+      <Section id="mood" className="bg-[#f0dfd0] py-[16vh]">
         <div ref={moodRef} className="container mx-auto flex flex-col items-center gap-2 px-6 text-center relative">
           <div className="text-[#9268af] mb-9 sm:mb-10 font-extrabold text-[22px] sm:text-[30px] lg:text-[35px]">
             WHAT ARE YOU IN THE MOOD FOR
@@ -345,6 +348,8 @@ const TrioLandingTailwind = () => {
               key={word}
               className="mood-word relative text-[clamp(32px,9vw,140px)] font-[400] leading-[80px] sm:leading-[130px] md:leading-[150px] lg:leading-[160px] xl:leading-[170px] text-[#b48fc7] cursor-pointer transition-all duration-300 ease-in-out"
               onMouseEnter={() => setHoveredWord(word)}
+               onClick={() => router.push(`/${word.toLowerCase()}`)}// 👈 Add this
+
               onMouseLeave={() => setHoveredWord(null)}
               style={{ fontWeight: hoveredWord === word ? "900" : "400" }}
             >
@@ -356,7 +361,7 @@ const TrioLandingTailwind = () => {
               </div>
 
               {/* RIGHT IMG */}
-              <div className="mood-img absolute top-[16%] right-[-65%] sm:right-[-50%] md:right-[-223px] lg:right-[-400px] xl:right-[-450px] w-[60%] sm:w-[60%] md:w-[240px] lg:w-[340px] xl:w-[340px] h-[60%] sm:h-[60%] md:h-[240px] lg:h-[340px] xl:h-[340px] -translate-y-1/2 pointer-events-none">
+              <div className="mood-img absolute top-[16%] right-[-65%] sm:right-[-50%] md:right-[-223px] lg:right-[-400px] xl:right-[-390px] w-[60%] sm:w-[60%] md:w-[240px] lg:w-[340px] xl:w-[340px] h-[60%] sm:h-[60%] md:h-[240px] lg:h-[340px] xl:h-[340px] -translate-y-1/2 pointer-events-none">
                 <Image src={moodImages[word as MoodWord].right} alt={`${word} right`} width={670} height={670} style={{ objectFit: "cover" }} />
               </div>
             </div>

@@ -1,11 +1,11 @@
 import Footer from "@/components/footer";
-import TrioLandingTailwind from "@/pages/landing-page";
+import TrioLandingTailwind from "@/app/home/landing-page";
 
 export default function Home() {
   return (
   <>
-  <TrioLandingTailwind/>
-  <Footer/>
+    <TrioLandingTailwind/>
+
   </>
   );
 }
