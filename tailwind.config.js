@@ -1,21 +1,12 @@
 /** @type {import('tailwindcss').Config} */
-module.exports = {
-  content: [
-    './pages/**/*.{js,ts,jsx,tsx}',
-    './components/**/*.{js,ts,jsx,tsx}',
-    './app/**/*.{js,ts,jsx,tsx}',
-  ],
+export default {
+  // v4: no `content` key needed
   theme: {
     extend: {
       fontFamily: {
         sans: ['var(--font-geist-sans)', 'sans-serif'],
         mono: ['var(--font-geist-mono)', 'monospace'],
-        bebas: ['var(--font-bebas-neue)', 'sans-serif'],
-      },
-      fontSize: {
-        base: 'var(--font-size-base)',
-        lg: 'var(--font-size-lg)',
-        xl: 'var(--font-size-xl)',
+        bebas: ['var(--font-bebas-neue)', '"Bebas Neue"', 'sans-serif'],
       },
       colors: {
         background: 'var(--background)',
@@ -27,6 +18,11 @@ module.exports = {
         sm: 'var(--space-sm)',
         md: 'var(--space-md)',
         lg: 'var(--space-lg)',
+      },
+      fontSize: {
+        base: 'var(--font-size-base)',
+        lg: 'var(--font-size-lg)',
+        xl: 'var(--font-size-xl)',
       },
     },
   },

@@ -47,11 +47,11 @@ const Footer = () => {
                 <div ref={newsletterRef} className="rounded-t-[56px] bg-[#9268AF] pt-[10vh] px-4 md:px-8">
                     <div className="container mx-auto flex flex-col lg:flex-row gap-10 lg:gap-[20%]">
                         {/* Left - Text */}
-                        <div className="flex flex-col  text-left ">
-                            <h3 className="text-[clamp(26px,6vw,66px)] font-bold leading-[1.08] text-[#4a3559]">
+                        <div className="flex flex-col font-bebas-neue  text-left ">
+                            <h3 className="text-[clamp(26px,6vw,66px)] font-normal leading-[1.08] text-[#4a3559]">
                                 COFFEE. BOOKS. BLOOMS.
                             </h3>
-                            <h3 className="text-[clamp(26px,6vw,66px)] font-bold leading-[1.08] text-[#4a3559]">
+                            <h3 className="text-[clamp(26px,6vw,66px)] font-normal leading-[1.08] text-[#4a3559]">
                                 ALL IN ONE PLACE.
                             </h3>
                         </div>
@@ -78,14 +78,14 @@ const Footer = () => {
                     </div>
 
                     {/* Cup Image Section */}
-                    <div className="container mx-auto mt-[30%] sm:mt-[10%]">
-                        <div className="relative h-[100px] sm:h-[311px] flex justify-center w-full rounded-[26px] bg-[#dac2a7] ">
+                    <div className="container mx-auto mt-[20%] sm:mt-[10%] md:mt-[23%] lg:mt-[10%] xl:mt-[10%]">
+                        <div className="relative h-[100px] sm:h-[311px] md:h-[240px] flex justify-center w-full rounded-[26px] bg-[#dac2a7] ">
                             <Image
                                 src="/images/coffee-cup.png"
                                 alt="Coffee Cup"
                                 width={800}
                                 height={800}
-                                className="absolute top-[-65%] sm:top[-70] sm:top-[-220px] mx-auto w-[60%] sm:w-[800px] h-auto"
+                                className="absolute top-[-56%] sm:top[-70] sm:top-[-220px] xs:top-[40%] md:top-[-125px] mx-auto w-[60%] sm:w-[800px] md:w-[549px] xs:w-[67%] h-auto"
                             />
                         </div>
                     </div>
@@ -130,19 +130,28 @@ const Footer = () => {
                             <span>+92 334 2872876</span>
                         </div>
                         <div className="flex items-start justify-start gap-4 w-full sm:w-auto">
-                            <Image
-                                src="/icons/insta-logo.svg"
-                                alt="Instagram"
-                                width={24}
-                                height={24}
-                            />
-                            <span></span>
+                            <a
+                                href="https://www.instagram.com/triobymaham/?igsh=MWRwdGh4d216cmVr#"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-2  cursor-pointer" // This ensures that the anchor behaves like a flex container and doesn't disturb layout
+                            >
+                                <Image
+                                    src="/icons/insta_logo.png"
+                                    alt="Instagram"
+                                    width={32}
+                                    height={32}
+                                />
+                                <span className="text-white">triobymaham</span>
+                            </a>
                         </div>
+
+
                     </div>
 
 
                     {/* Animated Background Word */}
-                    <div className="footer-bgword whitespace-nowrap text-[min(20vw,360px)] font-black tracking-[0.02em] mt-20 leading-[280px] sm:leading-[340px] text-center">
+                    <div className="footer-bgword whitespace-nowrap text-[min(20vw,360px)] font-black tracking-[0.02em] mt-20 leading-[70px] sm:leading-[220px] bottom-0 text-center">
                         {Array.from({ length: 10 }).map((_, i) => (
                             <React.Fragment key={i}>
                                 <span className="stroke-outline pr-10">CAFE</span>

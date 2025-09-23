@@ -32,11 +32,18 @@ body {
   font-family: var(--font-geist-sans); /* Geist Sans is now the default */
   font-size: var(--font-size-base);
 }
-
-a {
-  color: var(--link);
+@font-face {
+  font-family: "Rothefight";
+  src: url("/fonts/ROTHEFIGHT-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
 }
-
+/* a {
+  color: var(--link);
+} */
+a {
+  @apply text-white no-underline;
+}
 a:hover {
   color: var(--accent);
 }
@@ -45,3 +52,11 @@ a:hover {
   -webkit-text-stroke: 6px #F2E0D3;
   color: transparent;
 }
+.font-bebas-neue{
+    font-family: 'Bebas Neue';
+}
+.font-rothefight{
+   font-family: "ROTHEFIGHT",
+   
+}
+
