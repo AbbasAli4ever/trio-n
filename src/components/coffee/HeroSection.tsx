@@ -190,15 +190,15 @@ const HeroSection = () => {
         </p>
 
         <div className="mb-8">
-          <h1 className="text-[#F2E1D3] text-6xl  lg:text-8xl xl:text-[12rem] font-light tracking-wider mb-2">
+          <h2 className="text-[#F2E1D3]  text-6xl font-bebas-neue font-light lg:text-8xl xl:text-[17rem] tracking-tight  ">
             TRIO
-          </h1>
+          </h2>
           <div className="flex gap-3 items-center justify-center">
-            <hr className="w-8 lg:w-32 h-0.5 bg-[#F2E1D3]" />
+            <hr className="w-8 lg:w-30 h-0.5 bg-[#F2E1D3]" />
             <p className="text-[#F2E1D3]/60 text-lg lg:text-xl tracking-[0.3em] font-light">
               CAFE
             </p>
-            <hr className="w-8 lg:w-32 h-0.5 bg-[#F2E1D3]" />
+            <hr className="w-8 lg:w-30 h-0.5 bg-[#F2E1D3]" />
           </div>
         </div>
       </div>
