@@ -5,21 +5,8 @@ import Image from "next/image";
 import { ArrowDownRight, ArrowLeft, ArrowRight, Clock, Grid, Layout, List, Search } from "@deemlol/next-icons";
 import Link from "next/link";
 import ProductCard from "@/components/coffee/ProductCard";
+import type { Product, Filter, Category, ViewMode } from "@/types/coffee";
 
-interface Product {
-    id: number;
-    name: string;
-    description: string;
-    rating: number;
-    time: number;
-    originalPrice: number;
-    currentPrice: number;
-    tags: string[];
-    image: string;
-    featured?: boolean;
-    category: string;
-    slug: string;
-}
 
 const products: Product[] = [
     { id: 1, name: "ESPRESSO ROMANO", description: "Rich, bold espresso with a twist of lemon zest", rating: 4.8, time: 2, originalPrice: 6.75, currentPrice: 4.5, tags: ["strong", "citrus", "classic"], image: "/images/QmqcvN0y5xaVCxfwPsP53mxXG8@2x.png", featured: true, category: "espresso", slug: "espresso-romano" },
@@ -37,10 +24,6 @@ const categories = [
     { name: "DESSERT", image: "/images/cupcake.png" },
 ];
 
-interface Filter {
-    name: string;
-    value: string;
-}
 
 const filters: Filter[] = [
     { name: "All", value: "all" },
@@ -72,7 +55,7 @@ const TRIOMenu = () => {
         backgroundPosition: 'left center, right center',
         backgroundSize: '27% 27%',
         paddingBottom: '140px',
-       
+
         backgroundRepeat: 'no-repeat',
 
     };
@@ -101,9 +84,9 @@ const TRIOMenu = () => {
             </div>
 
             {/* Category Cards */}
-<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-16">
-  <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
-   
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-16">
+                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
+
                     {categories.map((category, idx) => (
                         <div key={idx} className="relative group cursor-pointer">
                             <div className="bg-[#000000]  mt-8 rounded-lg p-2 h-23 flex items-center justify-between hover:bg-gray-800 transition-colors border border-[#FFFFFF26]">
@@ -274,10 +257,10 @@ const TRIOMenu = () => {
             <div className="max-w-7xl mx-auto px-4 mb-16">
                 <div
                     className={`grid gap-6 ${viewMode === "grid"
-                            ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
-                            : viewMode === "list"
-                                ? "grid-cols-1"
-                                : "grid-cols-2"
+                        ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+                        : viewMode === "list"
+                            ? "grid-cols-1"
+                            : "grid-cols-2"
                         }`}
                 >
                     {filteredProducts.map((product) => (

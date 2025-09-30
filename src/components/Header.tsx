@@ -1,5 +1,5 @@
 'use client';
-
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import { Menu, XCircle } from '@deemlol/next-icons';
 
 type TabId = 'coffee' | 'flowers' | 'books';
+
 
 const NAV: Array<{
   id: TabId;
@@ -29,7 +30,7 @@ export default function Header() {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [hash, setHash] = useState<string>('');
-
+ const router = useRouter();
   useEffect(() => {
     const update = () => setHash(window.location.hash.replace('#', ''));
     update();
@@ -73,8 +74,8 @@ export default function Header() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md pb-3">
-      <div className="container mx-auto px-4 py-3 sm:px-6 lg:px-8">
+    <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md ">
+      <div className="container mx-auto px-5 py-2 sm:px-6 lg:px-8">
         {/* make the header rows a 3-col grid (left / center / right) */}
         <div className="grid grid-cols-[auto_1fr_auto] items-center h-16 lg:h-20">
           {/* Left: logo + mini icons */}
@@ -86,18 +87,30 @@ export default function Header() {
                 <IconLink id="books"   alt="Books"   size={{ w: 16, h: 16 }} />
               </div>
               <h1>
-                <Image src="/icons/triologo.png" alt="Trio" width={100} height={100} />
-              </h1>
+      <button
+        onClick={() => router.push("/")}
+        aria-label="Home"
+        className="cursor-pointer"
+      >
+        <Image
+          src="/icons/triologo.png"
+          alt="Trio"
+          width={100}
+          height={100}
+          priority
+        />
+      </button>
+    </h1>
             </div>
           </div>
 
           {/* Center (desktop) */}
           <div className="hidden md:grid place-items-center">
             <nav>
-              <div className="flex items-center gap-6 bg-[#303030] rounded-full px-8 py-2">
+              <div className="flex items-center gap-10 bg-[#303030] rounded-full px-5 py-2">
                 <IconLink id="coffee"  alt="Coffee"  size={{ w: 20, h: 20 }} />
-                <IconLink id="flowers" alt="Flowers" size={{ w: 20, h: 20 }} />
-                <IconLink id="books"   alt="books"   size={{ w: 20, h: 20 }} />
+                <IconLink id="flowers" alt="Flowers" size={{ w: 16, h: 16 }} />
+                <IconLink id="books"   alt="books"   size={{ w: 16, h: 16 }} />
               </div>
             </nav>
           </div>
@@ -107,7 +120,7 @@ export default function Header() {
             <button className="p-3 text-white hover:bg-white/10 bg-[#303030] rounded-full transition-colors">
               <Image src="/icons/cart.svg" alt="Cart" width={20} height={20} />
             </button>
-            <button className="hidden md:inline-block bg-[#303030] text-white px-6 py-2 rounded-full text-sm font-medium transition-colors">
+            <button className="hidden md:inline-block bg-[#303030] text-white px-5 py-2 font-bebas-neue rounded-full text-lg font-medium transition-colors">
               SUBSCRIPTION
             </button>
             {/* Mobile menu toggle */}

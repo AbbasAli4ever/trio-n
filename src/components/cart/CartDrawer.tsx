@@ -63,7 +63,7 @@ export default function CartDrawer() {
                 role="dialog"
                 aria-modal="true"
                 aria-label="Shopping cart"
-      className={`
+                className={`
     fixed z-[80] bg-[#111] text-white
     transition-transform duration-300 ease-out
     flex flex-col
@@ -72,8 +72,8 @@ export default function CartDrawer() {
     md:top-4 md:bottom-4 md:right-4 md:left-auto md:w-[420px]
     md:h-auto md:rounded-2xl md:border md:border-white/10
     ${isOpen
-      ? "translate-y-0 md:translate-y-0 md:translate-x-0 shadow-2xl"
-      : "translate-y-full md:translate-y-0 md:translate-x-[110%] shadow-none"}
+                        ? "translate-y-0 md:translate-y-0 md:translate-x-0 shadow-2xl"
+                        : "translate-y-full md:translate-y-0 md:translate-x-[110%] shadow-none"}
   `}
 
             >
@@ -81,10 +81,10 @@ export default function CartDrawer() {
                 <div className="flex items-center justify-between p-4 border-b border-white/10">
                     <h2 className="text-lg font-medium">Cart ({items.length})</h2>
                     <div className="p-1  bd-[#171717]  hover:bg-white/10 rounded-full border border-[#B4B4B44F]">
-                         <button className=" h-6 w-6" onClick={close} aria-label="Close cart">✕</button>
+                        <button className=" h-6 w-6" onClick={close} aria-label="Close cart">✕</button>
 
                     </div>
-                   
+
                 </div>
 
                 {/* Banner */}
@@ -110,7 +110,7 @@ export default function CartDrawer() {
                     ) : (
                         <ul className="space-y-3">
                             {items.map((it) => (
-                                
+
                                 <li key={it.id} className="flex items-center gap-3 rounded-md p-2 bg-white/5 ">
                                     <div className="h-20 w-20 flex-shrink-0 overflow-hidden rounded-md bg-black/30">
                                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -119,12 +119,12 @@ export default function CartDrawer() {
 
                                     <div className="min-w-0 flex-1">
                                         <div className="flex justify-between ">
-                                                 <p className="truncate text-sm">{it.title}</p>
-                                              <button onClick={() => removeItem(it.id)} aria-label="Remove item" className="rounded-full flex mb-auto text-gray-400">
-                                       <Trash size={20} color="#4D4D4D" />
-                                    </button>
+                                            <p className="truncate text-sm">{it.title}</p>
+                                            <button onClick={() => removeItem(it.id)} aria-label="Remove item" className="rounded-full flex mb-auto text-gray-400">
+                                                <Trash size={20} color="#4D4D4D" />
+                                            </button>
                                         </div>
-                                   
+
                                         {it.slug && (
                                             <p className="text-xs pt-1 w-[80%] text-[#707070] hover:text-gray-200">
                                                 Rich, bold espresso with a twist of lemon zest
@@ -141,7 +141,7 @@ export default function CartDrawer() {
                                         </div>
                                     </div>
 
-                                  
+
                                 </li>
                             ))}
                         </ul>
@@ -164,7 +164,7 @@ export default function CartDrawer() {
                     >
                         Check Out
                     </button>
-                   
+
                 </div>
             </aside>
         </>

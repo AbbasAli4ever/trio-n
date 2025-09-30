@@ -5,25 +5,31 @@ import Header from "@/components/Header";
 import Footer from "@/components/footer";
 import CartDrawer from "@/components/cart/CartDrawer";
 
-const HIDE_EXACT: readonly string[] = ["/home/landing-page", "/"]; // add/remove as needed
-const HIDE_PREFIXES: readonly string[] = []; // e.g. "/auth", "/landing"
+// ✅ type as string[] (no `as const`)
+const HIDE_HEADER_EXACT: readonly string[] = ["/home/landing-page", "/"];
+const HIDE_HEADER_PREFIXES: readonly string[] = []; // e.g. "/auth"
+
+const HIDE_FOOTER_EXACT: readonly string[] = ["/books"];   // 👈 route for app/books/page.tsx
+const HIDE_FOOTER_PREFIXES: readonly string[] = ["/books/"]; // hide nested routes too
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
-  // coerce null -> ""
   const raw = usePathname() ?? "";
-  // normalize (strip trailing slash except root)
   const pathname = raw !== "/" ? raw.replace(/\/+$/, "") : "/";
 
   const hideHeader =
-    HIDE_EXACT.includes(pathname) ||
-    HIDE_PREFIXES.some((p) => pathname.startsWith(p));
+    HIDE_HEADER_EXACT.includes(pathname) ||
+    HIDE_HEADER_PREFIXES.some((p) => pathname.startsWith(p));
+
+  const hideFooter =
+    HIDE_FOOTER_EXACT.includes(pathname) ||
+    HIDE_FOOTER_PREFIXES.some((p) => pathname.startsWith(p));
 
   return (
-    <div className="min-h-dvh flex flex-col">
+    <div>
       {!hideHeader && <Header />}
-      <main className="flex-1">{children}</main>
+      <main>{children}</main>
       <CartDrawer />
-      <Footer />
+      {!hideFooter && <Footer />}
     </div>
   );
 }
