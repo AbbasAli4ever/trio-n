@@ -275,9 +275,12 @@ const TrioLandingTailwind = () => {
             <Image
               src="/images/Trio_logo.png"
               alt="Trio logo"
+              // width={100}
+              // height={100}
               fill
               priority
               style={{ objectFit: "cover", opacity: 0 }}
+             
             />
           </div>
         </div>
@@ -321,7 +324,7 @@ const TrioLandingTailwind = () => {
           ].map((t, i) => (
             <p
               key={i}
-              className="line font-bebas-neue text-[10vw] sm:text-[7vw] font-bold leading-13 md:leading-18 sm:leading-40 lg:leading-25 xl:leading-60   tracking-[0.02em] uppercase"
+              className="line font-bebas-neue text-[10vw] sm:text-[7vw] font-bold leading-13 md:leading-18 sm:leading-40 lg:leading-25 xl:leading-50   tracking-[0.02em] uppercase"
             >
               {t}
             </p>
@@ -356,12 +359,12 @@ const TrioLandingTailwind = () => {
               {word}
 
               {/* LEFT IMG */}
-              <div className="mood-img absolute top-[16%] left-[-65%] sm:left-[-50%] md:left-[-223px] lg:left-[-400px] xl:left-[-400px] w-[60%] sm:w-[60%] md:w-[240px] lg:w-[340px] xl:w-[340px] h-[60%] sm:h-[60%] md:h-[240px] lg:h-[340px] xl:h-[340px] -translate-y-1/2 pointer-events-none">
+              <div className="mood-img absolute top-[16%] left-[-65%] sm:left-[-50%] md:left-[-223px] lg:left-[-300px] xl:left-[-400px] w-[60%] sm:w-[60%] md:w-[240px] lg:w-[340px] xl:w-[340px] h-[60%] sm:h-[60%] md:h-[240px] lg:h-[340px] xl:h-[340px] -translate-y-1/2 pointer-events-none">
                 <Image src={moodImages[word as MoodWord].left} alt={`${word} left`} width={670} height={670} style={{ objectFit: "cover" }} />
               </div>
 
               {/* RIGHT IMG */}
-              <div className="mood-img absolute top-[16%] right-[-65%] sm:right-[-50%] md:right-[-223px] lg:right-[-400px] xl:right-[-390px] w-[60%] sm:w-[60%] md:w-[240px] lg:w-[340px] xl:w-[340px] h-[60%] sm:h-[60%] md:h-[240px] lg:h-[340px] xl:h-[340px] -translate-y-1/2 pointer-events-none">
+              <div className="mood-img absolute top-[16%] right-[-65%] sm:right-[-50%] md:right-[-223px] lg:right-[-300px] xl:right-[-390px] w-[60%] sm:w-[60%] md:w-[240px] lg:w-[340px] xl:w-[340px] h-[60%] sm:h-[60%] md:h-[240px] lg:h-[340px] xl:h-[340px] -translate-y-1/2 pointer-events-none">
                 <Image src={moodImages[word as MoodWord].right} alt={`${word} right`} width={670} height={670} style={{ objectFit: "cover" }} />
               </div>
             </div>

@@ -85,7 +85,7 @@ const Footer = () => {
                                 alt="Coffee Cup"
                                 width={800}
                                 height={800}
-                                className="absolute top-[-56%] sm:top[-70] sm:top-[-220px] xs:top-[40%] md:top-[-125px] mx-auto w-[60%] sm:w-[800px] md:w-[549px] xs:w-[67%] h-auto"
+                                className="absolute top-[-57%] xs:top-[-230px] sm:top[-70] sm:top-[-220px] xs:top-[40%] md:top-[-125px] mx-auto w-[59%] sm:w-[800px] md:w-[549px] xs:w-[67%] h-auto"
                             />
                         </div>
                     </div>

@@ -8,44 +8,44 @@ const PromotionSection = () => {
       <div className="container  mx-auto">
         <div className=" rounded-3xl  bg-[#171717] p-8  relative overflow-hidden">
           {/* Background decorative images */}
-         <div
-  className="pointer-events-none absolute bottom-0 left-0 translate-x-[-20%] translate-y-[20%]"
-  aria-hidden="true"
->
-  <Image
-    src="/images/bg-left.svg"
-    alt=""
-    width={160}
-    height={160}
-    className="w-100 h-100 object-contain opacity-90"
-    loading="lazy"
-  />
-</div>
+          <div
+            className="pointer-events-none absolute bottom-0 left-0 translate-x-[-20%] translate-y-[20%]"
+            aria-hidden="true"
+          >
+            <Image
+              src="/images/bg-left.svg"
+              alt=""
+              width={160}
+              height={160}
+              className="w-100 h-100 object-contain opacity-90"
+              loading="lazy"
+            />
+          </div>
 
-<div
-  className="pointer-events-none absolute bottom-0 right-0 translate-x-[20%] translate-y-[30%]"
-  aria-hidden="true"
->
-  <Image
-    src="/images/bg-right.svg"
-    alt=""
-    width={160}
-    height={160}
-    className="w-100 h-100 object-contain opacity-90"
-    loading="lazy"
-  />
-</div>
+          <div
+            className="pointer-events-none absolute bottom-0 right-0 translate-x-[20%] translate-y-[30%]"
+            aria-hidden="true"
+          >
+            <Image
+              src="/images/bg-right.svg"
+              alt=""
+              width={160}
+              height={160}
+              className="w-100 h-100 object-contain opacity-90"
+              loading="lazy"
+            />
+          </div>
 
           <div className="text-center relative z-10">
             {/* Badge */}
             <div className="inline-flex items-center bg-[#DAC8ED12] text-[#9268AF] px-4 py-2 rounded-full text-sm mb-6">
-             <Image
-                  src="/icons/Group16.png" // 👈 replace with your image
-                  alt="Decor Right"
-                  width={100}
-                  height={100}
-                  className="w-3 h-3 mr-3 object-contain"
-                />
+              <Image
+                src="/icons/Group16.png" // 👈 replace with your image
+                alt="Decor Right"
+                width={100}
+                height={100}
+                className="w-3 h-3 mr-3 object-contain"
+              />
               Limited Time Offer
             </div>
 
@@ -80,48 +80,48 @@ const PromotionSection = () => {
             </div>
 
             {/* Features */}
-        <div className="w-full max-w-2xl mx-auto">
-  <div className="grid grid-cols-3 sm:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
-    {/* Item 1 */}
-    <div className="flex items-center justify-center sm:justify-start ">
-      <div className="w-10 h-10 flex items-center justify-center shrink-0">
-        <Image
-          src="/icons/orangecup.svg"
-          alt="Coffee Icon"
-          width={24}
-          height={24}
-        />
-      </div>
-      <span className="text-white/80 text-sm sm:text-base">Premium Coffee</span>
-    </div>
+            <div className="w-full max-w-2xl mx-auto">
+              <div className="grid grid-cols-3 sm:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+                {/* Item 1 */}
+                <div className="flex items-center justify-center sm:justify-start ">
+                  <div className="w-10 h-10 flex items-center justify-center shrink-0">
+                    <Image
+                      src="/icons/orangecup.svg"
+                      alt="Coffee Icon"
+                      width={24}
+                      height={24}
+                    />
+                  </div>
+                  <span className="text-white/80 text-sm sm:text-base">Premium Coffee</span>
+                </div>
 
-    {/* Item 2 */}
-    <div className="flex items-center justify-center sm:justify-start   ">
-      <div className="w-10 h-10 flex items-center justify-center shrink-0">
-        <Image
-          src="/icons/offer.svg"
-          alt="Offer Icon"
-          width={24}
-          height={24}
-        />
-      </div>
-      <span className="text-white/80 text-sm sm:text-base">Fresh Flowers</span>
-    </div>
+                {/* Item 2 */}
+                <div className="flex items-center justify-center sm:justify-start   ">
+                  <div className="w-10 h-10 flex items-center justify-center shrink-0">
+                    <Image
+                      src="/icons/offer.svg"
+                      alt="Offer Icon"
+                      width={24}
+                      height={24}
+                    />
+                  </div>
+                  <span className="text-white/80 text-sm sm:text-base">Fresh Flowers</span>
+                </div>
 
-    {/* Item 3 */}
-    <div className="flex items-center justify-center sm:justify-start ">
-      <div className="w-10 h-10 flex items-center justify-center shrink-0">
-        <Image
-          src="/icons/greenbox.svg"
-          alt="Gift Icon"
-          width={24}
-          height={24}
-        />
-      </div>
-      <span className="text-white/80 text-sm sm:text-base">Free Gift</span>
-    </div>
-  </div>
-</div>
+                {/* Item 3 */}
+                <div className="flex items-center justify-center sm:justify-start ">
+                  <div className="w-10 h-10 flex items-center justify-center shrink-0">
+                    <Image
+                      src="/icons/greenbox.svg"
+                      alt="Gift Icon"
+                      width={24}
+                      height={24}
+                    />
+                  </div>
+                  <span className="text-white/80 text-sm sm:text-base">Free Gift</span>
+                </div>
+              </div>
+            </div>
 
           </div>
         </div>

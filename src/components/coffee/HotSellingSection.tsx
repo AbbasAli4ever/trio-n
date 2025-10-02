@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
+import ProductCard from './ProductCard'; // Ensure correct path
 
 const products = [
   {
@@ -9,28 +10,28 @@ const products = [
     name: "Martinez Cocktail",
     price: "$34",
     description: "Made with eggs, lettuce, salt, oil and other ingredients.",
-    image: "https://images.pexels.com/photos/338713/pexels-photo-338713.jpeg"
+    image: "/images/QmqcvN0y5xaVCxfwPsP53mxXG8@2x.png"
   },
   {
     id: 2,
     name: "Butterscotch Cake",
     price: "$20.99",
     description: "Made with eggs, lettuce, salt, oil and other ingredients.",
-    image: "https://images.pexels.com/photos/291528/pexels-photo-291528.jpeg"
+    image: "/images/QmqcvN0y5xaVCxfwPsP53mxXG8@2x.png"
   },
   {
     id: 3,
     name: "Arita Porcelain Coffee Cup",
     price: "$12.50",
     description: "Our Arita Coffee Cup is a beautiful addition to your home coffee setup.",
-    image: "https://images.pexels.com/photos/338713/pexels-photo-338713.jpeg"
+    image: "/images/QmqcvN0y5xaVCxfwPsP53mxXG8@2x.png"
   },
   {
     id: 4,
     name: "Premium Espresso",
     price: "$8.99",
     description: "Rich and bold espresso with perfect crema.",
-    image: "https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg"
+    image: "/images/QmqcvN0y5xaVCxfwPsP53mxXG8@2x.png"
   }
 ];
 
@@ -72,7 +73,7 @@ const HotSellingSection = () => {
       <div className="container mx-auto">
         {/* Header */}
         <div className="flex items-center justify-between mb-12">
-          <h2 className="text-[#F2E1D3] font-bebas-neue text-4xl lg:text-7xl ">
+          <h2 className="text-[#F2E1D3] font-bebas-neue text-4xl lg:text-7xl">
             HOT SELLING
           </h2>
           
@@ -83,7 +84,7 @@ const HotSellingSection = () => {
               className="w-12 h-12 flex items-center justify-center hover:bg-white/10 transition-colors"
             >
               <Image
-                src="/icons/noun-arrow-left.svg"  // <-- your custom icon
+                src="/icons/noun-arrow-left.svg"
                 alt="Previous"
                 width={100}
                 height={100}
@@ -94,7 +95,7 @@ const HotSellingSection = () => {
               className="w-12 h-12 flex items-center justify-center hover:bg-white/10 transition-colors"
             >
               <Image
-                src="/icons/noun-arrow-right.svg"  // <-- your custom icon
+                src="/icons/noun-arrow-right.svg"
                 alt="Next"
                 width={100}
                 height={100}
@@ -106,32 +107,20 @@ const HotSellingSection = () => {
         {/* Products Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {getVisibleProducts().map((product) => (
-            <div
+            <ProductCard 
               key={product.id}
-              className="bg-gray-800/50 rounded-2xl overflow-hidden hover:bg-gray-800/70 transition-colors group"
-            >
-              <div className="aspect-[4/3] overflow-hidden">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                />
-              </div>
-              
-              <div className="p-6">
-                <div className="mb-4">
-                  <h3 className="text-[#F2E1D3] font-bebas-neue text-2xl mb-1">
-                    {product.price}
-                  </h3>
-                  <h4 className="text-[#F2E1D3] text-lg font-medium mb-2">
-                    {product.name}
-                  </h4>
-                  <p className="text-[#F2E1D3]/60 text-sm">
-                    {product.description}
-                  </p>
-                </div>
-              </div>
-            </div>
+              product={{
+                id: product.id,
+                name: product.name,
+                description: product.description,
+                originalPrice: parseFloat(product.price.substring(1)), // Assuming price starts with $
+                currentPrice: parseFloat(product.price.substring(1)), // Assuming price starts with $
+                image: product.image,
+                slug: product.name.toLowerCase().replace(" ", "-")  // Creating slug from product name
+              }}
+              filters={[]}  // Optional: Pass filters if necessary
+              variant="menu"  // You can switch to "default" based on the variant you want
+            />
           ))}
         </div>
 
